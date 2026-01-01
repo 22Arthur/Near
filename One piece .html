@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonne Année 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a2a;
+            color: #fff;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .year-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            background: linear-gradient(45deg, #FFD700, #FF8C00, #FF1493, #00BFFF, #32CD32);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: 0% 50%;
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            }
+            100% {
+                background-position: 100% 50%;
+                text-shadow: 0 0 40px rgba(255, 215, 0, 0.9);
+            }
+        }
+        
+        .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+            color: #e6e6ff;
+            background-color: rgba(20, 20, 60, 0.6);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #FFD700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .fireworks-control {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .fireworks-count {
+            margin-top: 1rem;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 1.5rem;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .year-display {
+                font-size: 5rem;
+            }
+            
+            .greeting {
+                font-size: 3.5rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .year-display {
+                font-size: 4rem;
+            }
+            
+            .greeting {
+                font-size: 2.8rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+            
+            .control-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container">
+        <canvas id="fireworksCanvas"></canvas>
+    </div>
+    
+    <div class="container">
+        <div class="year-display">2026</div>
+        <h1 class="greeting">Bonne Année !</h1>
+        
+        <div class="message">
+            <p>Que cette nouvelle année 2026 vous apporte joie, bonheur et succès dans tous vos projets. 
+     </p>
+            <p style="margin-top: 1rem; font-style: italic;">Que chaque jour de cette année scintille comme un feu d'artifice de possibilités !</p>
+        </div>
+        
+        <div class="fireworks-control">
+            <button id="moreFireworks" class="control-btn">
+                <i class="fas fa-plus"></i> Plus de feux d'artifice
+            </button>
+            <button id="lessFireworks" class="control-btn">
+                <i class="fas fa-minus"></i> Moins de feux d'artifice
+            </button>
+            <button id="changeColors" class="control-btn">
+                <i class="fas fa-palette"></i> Changer les couleurs
+            </button>
+        </div>
+        
+        <div class="fireworks-count">
+            Intensité des feux d'artifice: <span id="intensityValue">Moyenne</span>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Créé avec <i class="fas fa-heart" style="color: #FF1493;"></i> pour vous souhaiter une merveilleuse année 2026</p>
+    </div>
+
+    <script>
+        // Initialisation du canvas pour les feux d'artifice
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Ajuster la taille du canvas à la fenêtre
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Variables pour les feux d'artifice
+        let fireworks = [];
+        let particles = [];
+        let intensity = 2; // 1: faible, 2: moyen, 3: élevé
+        let colorSets = [
+            ['#FFD700', '#FF8C00', '#FF1493'], // Or, orange, rose vif
+            ['#00BFFF', '#32CD32', '#FFD700'], // Bleu ciel, vert, or
+            ['#FF1493', '#9370DB', '#00FFFF'], // Rose, violet, cyan
+            ['#FF4500', '#FFD700', '#00FA9A']  // Orange rouge, or, vert printemps
+        ];
+        let currentColorSet = 0;
+        
+        // Classe pour les feux d'artifice
+        class Firework {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.targetY = y;
+                this.speed = 4;
+                this.velocity = {
+                    x: Math.random() * 6 - 3,
+                    y: Math.random() * 3 + 4
+                };
+                this.gravity = 0.05;
+                this.hue = this.getRandomColor();
+                this.brightness = Math.random() * 20 + 70;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.005;
+                this.trail = [];
+                this.trailLength = 5;
+                this.exploded = false;
+            }
+            
+            getRandomColor() {
+                const colors = colorSets[currentColorSet];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            update() {
+                this.trail.push({x: this.x, y: this.y});
+                if (this.trail.length > this.trailLength) {
+                    this.trail.shift();
+                }
+                
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                
+                this.alpha -= this.decay;
+                
+                if (this.alpha <= 0.1 && !this.exploded) {
+                    this.explode();
+                }
+                
+                if (this.y >= this.targetY && !this.exploded) {
+                    this.explode();
+                }
+            }
+            
+            explode() {
+                this.exploded = true;
+                const particleCount = intensity === 1 ? 50 : intensity === 2 ? 100 : 200;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle(
+                        this.x, 
+                        this.y, 
+                        this.hue
+                    ));
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.hue;
+                ctx.fill();
+                
+                // Dessiner la traînée
+                for (let i = 0; i < this.trail.length; i++) {
+                    const point = this.trail[i];
+                    const alpha = i / this.trail.length * 0.5;
+                    
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 1, 0, Math.PI * 2);
+                    ctx.fillStyle = this.hue.replace(')', `, ${alpha})`).replace('rgb', 'rgba');
+                    ctx.fill();
+                }
+            }
+        }
+        
+        // Classe pour les particules d'explosion
+        class Particle {
+            constructor(x, y, hue) {
+                this.x = x;
+                this.y = y;
+                this.hue = hue;
+                this.size = Math.random() * 2 + 1;
+                this.speed = Math.random() * 3 + 1;
+                this.velocity = {
+                    x: Math.random() * 6 - 3,
+                    y: Math.random() * 6 - 3
+                };
+                this.gravity = 0.05;
+                this.decay = Math.random() * 0.015 + 0.005;
+                this.alpha = 1;
+                this.brightness = Math.random() * 20 + 70;
+            }
+            
+            update() {
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+                this.size -= 0.01;
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.hue.replace(')', `, ${this.alpha})`).replace('rgb', 'rgba');
+                ctx.fill();
+                
+                // Ajouter un effet de brillance
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 0.5, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 0.5})`;
+                ctx.fill();
+            }
+        }
+        
+        // Fonction pour créer un nouveau feu d'artifice
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = canvas.height;
+            const targetY = Math.random() * canvas.height * 0.5;
+            
+            const firework = new Firework(x, y);
+            firework.targetY = targetY;
+            fireworks.push(firework);
+        }
+        
+        // Fonction d'animation
+        function animate() {
+            // Effacer le canvas avec un effet de fondu pour des traînées
+            ctx.fillStyle = 'rgba(10, 10, 42, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Calculer le nombre de feux d'artifice à créer en fonction de l'intensité
+            const fireworksCount = intensity === 1 ? 0.3 : intensity === 2 ? 0.8 : 1.5;
+            if (Math.random() < fireworksCount) {
+                createFirework();
+            }
+            
+            // Mettre à jour et dessiner les feux d'artifice
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                
+                if (fireworks[i].alpha <= 0) {
+                    fireworks.splice(i, 1);
+                }
+            }
+            
+            // Mettre à jour et dessiner les particules
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                
+                if (particles[i].alpha <= 0 || particles[i].size <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Démarrer l'animation
+        animate();
+        
+        // Contrôles interactifs
+        document.getElementById('moreFireworks').addEventListener('click', function() {
+            if (intensity < 3) {
+                intensity++;
+                updateIntensityDisplay();
+                
+                // Ajouter quelques feux d'artifice supplémentaires
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => createFirework(), i * 100);
+                }
+            }
+        });
+        
+        document.getElementById('lessFireworks').addEventListener('click', function() {
+            if (intensity > 1) {
+                intensity--;
+                updateIntensityDisplay();
+            }
+        });
+        
+        document.getElementById('changeColors').addEventListener('click', function() {
+            currentColorSet = (currentColorSet + 1) % colorSets.length;
+            
+            // Effet visuel de changement de couleurs
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createFirework(), i * 50);
+            }
+            
+            // Mettre à jour la couleur du bouton brièvement
+            const btn = document.getElementById('changeColors');
+            const originalColor = btn.style.color;
+            btn.style.color = colorSets[currentColorSet][0];
+            setTimeout(() => {
+                btn.style.color = originalColor;
+            }, 500);
+        });
+        
+        function updateIntensityDisplay() {
+            const intensityText = document.getElementById('intensityValue');
+            if (intensity === 1) {
+                intensityText.textContent = 'Faible';
+                intensityText.style.color = '#FF8C00';
+            } else if (intensity === 2) {
+                intensityText.textContent = 'Moyenne';
+                intensityText.style.color = '#FFD700';
+            } else {
+                intensityText.textContent = 'Élevée';
+                intensityText.style.color = '#FF1493';
+            }
+        }
+        
+        // Ajouter des feux d'artifice au clic
+        canvas.addEventListener('click', function(event) {
+            const rect = canvas.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            
+            // Créer un feu d'artifice à la position du clic
+            const firework = new Firework(x, canvas.height);
+            firework.targetY = y;
+            fireworks.push(firework);
+        });
+        
+        // Effet de confettis au chargement
+        window.addEventListener('load', function() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createFirework(), i * 100);
+            }
+        });
+        
+        // Message de bienvenue dans la console
+        console.log("%c✨ Bonne Année 2026 ! ✨", "color: #FFD700; font-size: 20px; font-weight: bold;");
+        console.log("%cQue cette année soit remplie de joie, de succès et de moments inoubliables!", "color: #00BFFF; font-size: 14px;");
+    </script>
+</body>
+</html>
